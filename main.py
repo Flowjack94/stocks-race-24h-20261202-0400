@@ -6,8 +6,8 @@ multi-hour scale (a +1.6% rally half followed by a -1.0% give-back half), while
 versions into fee bleed. So this bot trades only the slow drift: per asset the
 trailing 120-bar (2h) return. It buys the top 2 assets whose 120-bar return
 exceeds +0.4%, in three slices of a third of the target 30 bars apart, holds up
-to 50% of equity each, exits when the 120-bar return falls below -0.2%, and
-cuts any position down 1.5% from its cost at once. After any exit a symbol rests
+to 50% of equity each, exits as soon as the 120-bar return stops being
+positive, and cuts any position down 1.5% from its cost at once. After any exit a symbol rests
 60 bars before it may be re-entered, so choppy regimes cannot churn it. Between
 entries it tops positions back up toward target weight every 30 bars (only when
 the gap is at least $25, never dust). Long only, integer math, no clock, no
